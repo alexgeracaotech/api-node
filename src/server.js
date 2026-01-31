@@ -1,7 +1,7 @@
 import http from 'node:http';
 
 const user = {
-  id: crypto.randomUUID(),
+  id: 1,
   name: 'Alex Bessa',
   phone: '85992855525',
   adress: {
@@ -10,10 +10,21 @@ const user = {
   }
 }
 
-http.createServer((request, response) => {
+http.createServer(({ url, method }, response) => {
+
+  if (url === '/users' && method === 'GET') {
+    response.writeHead(
+      200,
+      { 'content-type': 'application/json; charset=utf-8' }
+    );
+    response.end(JSON.stringify(user));
+    return;
+  }
+
   response.writeHead(
-    200,
-    { 'content-type': 'application/json; charset=utf-8' }
+    404,
+    { 'content-type': 'text/html; charset=utf-8' }
   );
-  response.end(JSON.stringify(user));
+  response.end(`Cannot ${method} ${url}`);
+
 }).listen(3000);
