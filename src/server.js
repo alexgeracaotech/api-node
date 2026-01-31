@@ -1,24 +1,10 @@
 import http from 'node:http';
-
-const user = {
-  id: 1,
-  name: 'Alex Bessa',
-  phone: '85992855525',
-  adress: {
-    street: 'Raimundo Alves Cavalcante',
-    number: 71
-  }
-}
+import UserController from './controllers/UserController.js';
 
 http.createServer(({ url, method }, response) => {
 
   if (url === '/users' && method === 'GET') {
-    response.writeHead(
-      200,
-      { 'content-type': 'application/json; charset=utf-8' }
-    );
-    response.end(JSON.stringify(user));
-    return;
+    UserController.getUsers(response);
   }
 
   response.writeHead(
