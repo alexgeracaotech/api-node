@@ -1,10 +1,15 @@
 import http from 'node:http';
-import UserController from './controllers/UserController.js';
+import routes from './routes.js';
 
 http.createServer(({ url, method }, response) => {
 
-  if (url === '/users' && method === 'GET') {
-    UserController.getUsers(response);
+  const route = routes.find(route => {
+    return url === route.endpoint && method === route.method;
+  });
+
+  if (route) {
+    route.hendler(response);
+    return;
   }
 
   response.writeHead(
