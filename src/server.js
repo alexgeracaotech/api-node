@@ -1,5 +1,9 @@
 import http from 'node:http';
 
 http.createServer((request, response) => {
-  response.end('Hello Client!');
+  response.writeHead(
+    200,
+    { 'content-type': 'text/html; charset=utf-8' }
+  );
+  response.end('Olá, cliente!');
 }).listen(3000);
